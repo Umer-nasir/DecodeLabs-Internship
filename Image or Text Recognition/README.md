@@ -1,12 +1,16 @@
-# Tech Stack Recommender
+# Image or Text Recognition
 
-A smart career recommendation system that matches your technical skills with the best-fit job roles using Machine Learning and Natural Language Processing.
+A comprehensive project combining **Tech Stack Recommender** (text-based career matching) and **Image Recognition** (AI-powered image classification) systems. Built as part of the DecodeLabs learning initiative.
 
-## 🎯 Overview
+---
 
-This project uses **TF-IDF (Term Frequency-Inverse Document Frequency)** vectorization and **cosine similarity** to analyze your skill set and recommend the most suitable tech career paths. Built as part of the DecodeLabs learning initiative.
+## 🎯 Project 1: Tech Stack Recommender
 
-## 🚀 Features
+### Overview
+
+This project uses **TF-IDF (Term Frequency-Inverse Document Frequency)** vectorization and **cosine similarity** to analyze your skill set and recommend the most suitable tech career paths.
+
+### Features
 
 - **Skill-based matching**: Enter your technical skills and get personalized job role recommendations
 - **Machine Learning powered**: Uses scikit-learn's TF-IDF vectorizer for intelligent text analysis
@@ -14,21 +18,18 @@ This project uses **TF-IDF (Term Frequency-Inverse Document Frequency)** vectori
 - **Cold start protection**: Requires minimum 3 skills for accurate recommendations
 - **Top-N recommendations**: Returns the top 3 best-matching career paths
 
-## 📋 Prerequisites
+### Prerequisites
 
 - Python 3.10 or higher
 - pip (Python package manager)
 
-## 🔧 Installation
+### Installation
 
-1. Clone or download this repository
-
-2. Install required dependencies:
 ```bash
 pip install pandas scikit-learn
 ```
 
-## 💻 Usage
+### Usage
 
 Run the recommender system:
 
@@ -52,58 +53,108 @@ Based on your skills (Python, AWS, Docker), your top career matches are:
 3. Cloud Architect  —  68.9% match
 ```
 
-## 📊 Dataset
+---
 
-The system uses `raw_skills.csv` containing:
-- **Job roles**: Data Scientist, DevOps Engineer, Backend Developer, etc.
-- **Required skills**: Space-separated list of technical skills for each role
+## 🖼️ Project 2: Image Recognition System
 
-Current job roles included:
-- Data Scientist
-- DevOps Engineer
-- Backend Developer
-- Frontend Developer
-- Cloud Architect
-- Data Engineer
-- Machine Learning Engineer
-- System Administrator
-- Full Stack Developer
+### Overview
 
-## 🔍 How It Works
+An AI-powered image recognition system using **MobileNetV2** pre-trained on ImageNet dataset. Classifies images into 1000 different categories with confidence scores.
 
-1. **Ingestion**: Converts user skills into a text profile
-2. **Vectorization**: Uses TF-IDF to create numerical vectors from skills (user + all job roles)
-3. **Scoring**: Calculates cosine similarity between user vector and job role vectors
-4. **Sorting**: Ranks job roles by match score (0 to 1)
-5. **Filtering**: Returns top 3 recommendations with percentage match
+### Features
 
-### Technical Details
+- **Pre-trained Model**: Uses MobileNetV2 trained on ImageNet (1000 categories)
+- **High Accuracy**: Achieves excellent recognition accuracy on common objects
+- **Easy to Use**: Simple command-line interface
+- **Flexible Input**: Recognize your own images or download sample images
+- **Top-N Results**: Shows top 5 predictions with confidence percentages
 
-- **TF-IDF**: Weighs the importance of each skill term
-- **Cosine Similarity**: Measures the angle between skill vectors (0 = no match, 1 = perfect match)
-- **Shared Vocabulary Space**: All vectorization happens together to ensure consistent comparison
+### Prerequisites
+
+- Python 3.10 or higher
+- pip (Python package manager)
+
+### Installation
+
+```bash
+pip install tensorflow pillow numpy requests
+```
+
+### Usage
+
+Run the image recognition system:
+
+```bash
+python image_recognition.py
+```
+
+Choose your option:
+- **Option 1**: Analyze your own image
+- **Option 2**: Download and analyze sample images
+
+### Example Output
+
+```
+Analyzing: sample_cat.jpg
+
+==================================================
+  RECOGNITION RESULTS
+==================================================
+1. Egyptian Cat                — 37.50% confidence
+2. Tabby                       — 36.70% confidence
+3. Tiger Cat                   — 12.20% confidence
+==================================================
+```
+
+### Supported Image Categories
+
+The model can recognize 1000 ImageNet categories including:
+- Animals (dogs, cats, birds, wildlife)
+- Vehicles (cars, trucks, airplanes)
+- Household items (furniture, electronics)
+- Food and drinks
+- Plants and nature
+- And many more!
+
+---
 
 ## 📁 Project Structure
 
 ```
-Project3/
-├── recommender.py      # Main recommendation engine
-├── raw_skills.csv      # Job roles and required skills dataset
-└── README.md           # Project documentation
+Image or Text Recognition/
+├── recommender.py          # Tech Stack Recommender engine
+├── raw_skills.csv          # Job roles and required skills dataset
+├── image_recognition.py    # Image Recognition system
+├── sample_cat.jpg          # Sample image (downloaded)
+├── sample_dog.jpg          # Sample image (downloaded)
+└── README.md               # This file
 ```
+
+---
 
 ## 🎓 Learning Outcomes
 
 This project demonstrates:
+
+**Text Analysis & NLP:**
 - Feature extraction using TF-IDF
 - Similarity measurement with cosine distance
 - Building recommendation systems
-- Practical application of scikit-learn
 - Data preprocessing with pandas
+
+**Computer Vision & Deep Learning:**
+- Using pre-trained neural networks (Transfer Learning)
+- Image preprocessing and normalization
+- Making predictions with CNNs
+- Working with TensorFlow/Keras
+
+---
 
 ## 🛠️ Customization
 
-### Adding More Job Roles
+### Tech Stack Recommender
+
+**Adding More Job Roles:**
 
 Edit `raw_skills.csv` and add new entries:
 ```csv
@@ -111,24 +162,63 @@ job_role,required_skills
 Mobile Developer,Android iOS Swift Kotlin Flutter React Native
 ```
 
-### Changing Number of Recommendations
+**Changing Number of Recommendations:**
 
 Modify the `top_n` parameter in `main()`:
 ```python
 results = get_top_recommendations(user_skills, df, top_n=5)
 ```
 
+### Image Recognition
+
+**Using Your Own Images:**
+
+Simply run the script and choose option 1, then provide the path to your image.
+
+**Changing Number of Predictions:**
+
+In `image_recognition.py`, modify the `top_n` parameter:
+```python
+results = recognizer.recognize_image(image_path, top_n=10)
+```
+
+---
+
+## 📝 Technical Details
+
+### Tech Stack Recommender
+
+- **Algorithm**: TF-IDF + Cosine Similarity
+- **Libraries**: pandas, scikit-learn
+- **Input**: User skills (comma-separated)
+- **Output**: Top 3 matching job roles with percentages
+
+### Image Recognition
+
+- **Model**: MobileNetV2 (ImageNet pre-trained)
+- **Input Size**: 224×224 pixels
+- **Categories**: 1000 ImageNet classes
+- **Libraries**: TensorFlow, Keras, Pillow, NumPy
+- **Architecture**: Convolutional Neural Network (CNN)
+
+---
+
 ## 🤝 Contributing
 
 Feel free to fork this project and add:
-- More job roles and skills
-- Additional matching algorithms
+- More job roles and skills for the recommender
+- Additional image recognition features
 - UI/Web interface
-- Skill gap analysis features
+- Model fine-tuning capabilities
+- Batch image processing
+
+---
 
 ## 📝 License
 
 This project is created for educational purposes as part of DecodeLabs.
+
+---
 
 ## 👨‍💻 Author
 
@@ -136,4 +226,4 @@ Built with ❤️ by the DecodeLabs Team
 
 ---
 
-**Happy Career Matching! 🎯**
+**Happy Coding and Image Recognition! 🎯🖼️**
