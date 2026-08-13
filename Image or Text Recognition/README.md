@@ -1,319 +1,172 @@
-# Image or Text Recognition
+# OCR Studio
 
-A comprehensive project combining **Tech Stack Recommender** (text-based career matching) and **Image Recognition** (AI-powered image classification) systems. Built as part of the DecodeLabs learning initiative.
+A Streamlit app that extracts machine-readable text from images using **Tesseract OCR**, with confidence scoring, image preprocessing, and visual word-level analysis. It also handles plain `.txt` files directly — no OCR needed.
 
----
-
-## 🎯 Project 1: Tech Stack Recommender
-
-### Overview
-
-This project uses **TF-IDF (Term Frequency-Inverse Document Frequency)** vectorization and **cosine similarity** to analyze your skill set and recommend the most suitable tech career paths.
-
-### Features
-
-- **Skill-based matching**: Enter your technical skills and get personalized job role recommendations
-- **Machine Learning powered**: Uses scikit-learn's TF-IDF vectorizer for intelligent text analysis
-- **Similarity scoring**: Calculates match percentages using cosine similarity
-- **Cold start protection**: Requires minimum 3 skills for accurate recommendations
-- **Top-N recommendations**: Returns the top 3 best-matching career paths
-
-### Prerequisites
-
-- Python 3.10 or higher
-- pip (Python package manager)
-
-### Installation
-
-```bash
-pip install pandas scikit-learn
-```
-
-### Usage
-
-Run the recommender system:
-
-```bash
-python recommender.py
-```
-
-When prompted, enter at least 3 skills separated by commas:
-
-```
-Enter at least 3 skills, separated by commas (e.g. Python, Cloud, Automation): Python, AWS, Docker
-```
-
-### Example Output
-
-```
-Based on your skills (Python, AWS, Docker), your top career matches are:
-
-1. DevOps Engineer  —  85.3% match
-2. Data Engineer  —  72.1% match
-3. Cloud Architect  —  68.9% match
-```
+Made for the DecodeLabs learning initiative.
 
 ---
 
-## 🖼️ Project 2: Image Recognition System
+## Features
 
-### Overview
-
-An AI-powered image recognition system using **MobileNetV2** pre-trained on ImageNet dataset. Classifies images into 1000 different categories with confidence scores.
-
-### Features
-
-- **Pre-trained Model**: Uses MobileNetV2 trained on ImageNet (1000 categories)
-- **High Accuracy**: Achieves excellent recognition accuracy on common objects
-- **Easy to Use**: Simple command-line interface
-- **Flexible Input**: Recognize your own images or download sample images
-- **Top-N Results**: Shows top 5 predictions with confidence percentages
-
-### Prerequisites
-
-- Python 3.10 or higher
-- pip (Python package manager)
-
-### Installation
-
-```bash
-pip install tensorflow pillow numpy requests
-```
-
-### Usage
-
-Run the image recognition system:
-
-```bash
-python image_recognition.py
-```
-
-Choose your option:
-- **Option 1**: Analyze your own image
-- **Option 2**: Download and analyze sample images
-
-### Example Output
-
-```
-Analyzing: sample_cat.jpg
-
-==================================================
-  RECOGNITION RESULTS
-==================================================
-1. Egyptian Cat                — 37.50% confidence
-2. Tabby                       — 36.70% confidence
-3. Tiger Cat                   — 12.20% confidence
-==================================================
-```
-
-### Supported Image Categories
-
-The model can recognize 1000 ImageNet categories including:
-- Animals (dogs, cats, birds, wildlife)
-- Vehicles (cars, trucks, airplanes)
-- Household items (furniture, electronics)
-- Food and drinks
-- Plants and nature
-- And many more!
+- **Upload any image** and get the extracted text instantly
+- **Upload a `.txt` file** and view its contents directly (with word/character counts)
+- **Preprocessing** step to clean up the image for better OCR results
+- **Page Segmentation Mode (PSM) selector** — tune Tesseract for different layouts
+- **Confidence scoring** for every detected word
+- **Confidence threshold** — choose which words to accept/reject
+- **Confidence Map** — green boxes for accepted words, red for rejected
+- **Word-level breakdown** of every word with its confidence
+- **Metrics panel** — average confidence, words detected, words accepted
+- **Download results** as `.txt` or `.json`
 
 ---
 
-## 📝 Project 3: Text Extraction from Images (OCR)
+## Requirements
 
-### Overview
-
-An **Optical Character Recognition (OCR)** system using **Tesseract OCR** that extracts and reads text from images. Perfect for digitizing documents, reading signs, extracting data from screenshots, and more.
-
-### Features
-
-- **Text Extraction**: Extract all readable text from images
-- **Confidence Scores**: Get confidence ratings for each detected word
-- **Multiple Formats**: Works with JPG, PNG, and other common image formats
-- **Detailed Analysis**: Shows word count and average confidence
-- **Easy Integration**: Simple API for use in other projects
-
-### Prerequisites
-
-- Python 3.10 or higher
+- Python 3.10+
 - **Tesseract OCR** installed on your system
 
-### Installation
+### Install Python Packages
 
-**1. Install Python dependencies:**
 ```bash
-pip install pytesseract pillow
+pip install -r Requirements.txt
 ```
 
-**2. Install Tesseract OCR:**
+### Install Tesseract OCR
 
-- **Windows**: Download and install from [Tesseract at UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki)
+Tesseract is an external engine, not a Python package:
+
+- **Windows**: Download and install from [here](https://github.com/UB-Mannheim/tesseract/wiki)
 - **Linux**: `sudo apt-get install tesseract-ocr`
 - **macOS**: `brew install tesseract`
 
-### Usage
+---
 
-Run the text extraction system:
+## Quick Start
+
+Run the app:
 
 ```bash
-python text_extraction.py
+streamlit run App.py
 ```
 
-Choose your option:
-- **Option 1**: Extract text from your own image
-- **Option 2**: Download and extract from sample image
-
-### Example Output
-
-```
-Processing: receipt.jpg
-
-============================================================
-  TEXT EXTRACTED FROM: receipt.jpg
-============================================================
-GROCERY STORE
-Date: 2024-08-13
-Total: $45.99
-Thank you for your purchase!
-============================================================
-
-Detailed Analysis:
-Average Confidence: 87.3%
-Total Words Found: 12
-```
-
-### Use Cases
-
-- **Document Digitization**: Convert printed documents to digital text
-- **Receipt Scanning**: Extract data from receipts and invoices
-- **Sign Reading**: Read text from photos of signs and billboards
-- **Screenshot Text**: Extract text from screenshots
-- **Form Processing**: Digitize filled forms and applications
-- **License Plate Recognition**: Read vehicle license plates
-- **Book Scanning**: Digitize pages from books and magazines
+Your browser will open the **OCR Studio** interface. You can also run it in a Streamlit Cloud / deployment environment that has Tesseract installed.
 
 ---
 
-## 📁 Project Structure
+## How to Use
 
-```
-Image or Text Recognition/
-├── recommender.py          # Tech Stack Recommender engine
-├── raw_skills.csv          # Job roles and required skills dataset
-├── image_recognition.py    # Image Recognition system
-├── text_extraction.py      # Text Extraction (OCR) system
-├── sample_cat.jpg          # Sample image (downloaded)
-├── sample_dog.jpg          # Sample image (downloaded)
-└── README.md               # This file
-```
+1. **Upload an image** using the file uploader (`.png`, `.jpg`, `.jpeg`, `.bmp`, `.tiff`).
+2. Adjust the settings in the sidebar if needed:
+   - **Page segmentation mode** — pick how Tesseract should read the layout
+   - **Confidence threshold (%)** — default `80`; words below this are flagged
+   - Toggle the **preprocessed image** and **confidence boxes** views
+3. View the results:
+   - Original vs. preprocessed image
+   - Confidence map (green = accepted, red = rejected)
+   - Extracted text
+   - Average confidence, words detected, words accepted
+   - Word-level breakdown
+4. **Download** the extracted text (`.txt`) or full details (`.json`).
 
----
-
-## 🎓 Learning Outcomes
-
-This project demonstrates:
-
-**Text Analysis & NLP:**
-- Feature extraction using TF-IDF
-- Similarity measurement with cosine distance
-- Building recommendation systems
-- Data preprocessing with pandas
-
-**Computer Vision & Deep Learning:**
-- Using pre-trained neural networks (Transfer Learning)
-- Image preprocessing and normalization
-- Making predictions with CNNs
-- Working with TensorFlow/Keras
-
-**Optical Character Recognition (OCR):**
-- Text extraction from images using Tesseract
-- Image-to-text conversion
-- Confidence scoring and validation
-- Document digitization techniques
+For a **`.txt` file**:
+1. Upload a `.txt` file.
+2. The app detects it as plain text and shows its contents without running OCR.
+3. Word count and character count are displayed, and you can download a copy as `.txt`.
 
 ---
 
-## 🛠️ Customization
+## Example Output
 
-### Tech Stack Recommender
+For a clean, typed document, most words are accepted and average confidence is high. For a dense or noisy image (e.g. an infographic with many small graphics), more words will fall below the default 80% threshold and be flagged as rejected.
 
-**Adding More Job Roles:**
-
-Edit `raw_skills.csv` and add new entries:
-```csv
-job_role,required_skills
-Mobile Developer,Android iOS Swift Kotlin Flutter React Native
+```
+Average confidence    Words detected    Words accepted
+       49.3%               58                 11
 ```
 
-**Changing Number of Recommendations:**
+**Word-level breakdown:**
 
-Modify the `top_n` parameter in `main()`:
-```python
-results = get_top_recommendations(user_skills, df, top_n=5)
+```
+Creativity — 96.0% (accepted)
+Taskade — 84.0% (accepted)
+Notion — 55.0% (rejected)
 ```
 
-### Image Recognition
+> Dense images with lots of graphics cause many words to be detected but rejected at the 80% confidence threshold. Clean, typed text will score far higher.
 
-**Using Your Own Images:**
+---
 
-Simply run the script and choose option 1, then provide the path to your image.
+## Supported Files
 
-**Changing Number of Predictions:**
+- `.png`
+- `.jpg`, `.jpeg`
+- `.bmp`
+- `.tiff`
+- `.txt` (viewed directly, no OCR)
 
-In `image_recognition.py`, modify the `top_n` parameter:
-```python
-results = recognizer.recognize_image(image_path, top_n=10)
+---
+
+## Project Structure
+
+```
+App.py              <- Streamlit UI (frontend)
+ocr_core.py         <- OCR engine (preprocessing, extraction, visualization)
+Requirements.txt    <- Python dependencies
+README.md           <- This file
 ```
 
 ---
 
-## 📝 Technical Details
+## How It Works
 
-### Tech Stack Recommender
-
-- **Algorithm**: TF-IDF + Cosine Similarity
-- **Libraries**: pandas, scikit-learn
-- **Input**: User skills (comma-separated)
-- **Output**: Top 3 matching job roles with percentages
-
-### Image Recognition
-
-- **Model**: MobileNetV2 (ImageNet pre-trained)
-- **Input Size**: 224×224 pixels
-- **Categories**: 1000 ImageNet classes
-- **Libraries**: TensorFlow, Keras, Pillow, NumPy
-- **Architecture**: Convolutional Neural Network (CNN)
-
-### Text Extraction (OCR)
-
-- **Engine**: Tesseract OCR
-- **Languages**: English (default), supports 100+ languages
-- **Libraries**: pytesseract, Pillow
-- **Output**: Plain text with confidence scores
-- **Accuracy**: Depends on image quality and text clarity
+**Pipeline:**
+1. The uploaded file is checked by extension.
+2. If it's a `.txt` file, its contents are decoded and shown directly (no OCR).
+3. If it's an image, it is converted to an OpenCV format.
+4. `preprocess()` cleans the image (grayscale, denoise, deskew, adaptive threshold) to boost OCR accuracy.
+5. `extract_text()` runs Tesseract with the selected PSM mode and returns the text along with a confidence score per word.
+6. Words below the confidence threshold are marked as rejected.
+7. `draw_confidence_boxes()` draws a green box around accepted words and a red box around rejected ones.
+8. Results are displayed in the UI and available for download as `.txt` or `.json`.
 
 ---
 
-## 🤝 Contributing
+## Tips
 
-Feel free to fork this project and add:
-- More job roles and skills for the recommender
-- Additional image recognition features
-- UI/Web interface
-- Model fine-tuning capabilities
-- Batch image processing
+- Use clear, well-lit, high-contrast images for best OCR results.
+- Try different **page segmentation modes** for documents, single lines, or sparse text.
+- Lower the **confidence threshold** if too many words are being rejected.
+- Screenshots and scans of typed text work best.
 
 ---
 
-## 📝 License
+## Troubleshooting
 
-This project is created for educational purposes as part of DecodeLabs.
+**"Tesseract not found" error**
+- Make sure Tesseract OCR is installed and added to your system PATH.
+- Restart your terminal / Streamlit session after installing.
+
+**No text extracted**
+- Try a different page segmentation mode.
+- Improve image quality (contrast, lighting, sharpness).
+
+**App won't start**
+- Make sure all packages are installed: `pip install -r Requirements.txt`
+- Make sure `ocr_core.py` is in the same folder as `App.py`.
 
 ---
 
-## 👨‍💻 Author
+## Built With
 
-Built with ❤️ by the DecodeLabs Team
+- Python 3.10+
+- Streamlit (UI)
+- OpenCV (image processing)
+- Pillow (image handling)
+- Tesseract OCR + pytesseract (text extraction)
 
 ---
 
-**Happy Coding and Image Recognition! 🎯🖼️**
+Made with ❤️ by DecodeLabs
+
+**Happy OCR-ing!**
