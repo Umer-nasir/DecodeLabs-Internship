@@ -118,6 +118,81 @@ The model can recognize 1000 ImageNet categories including:
 
 ---
 
+## 📝 Project 3: Text Extraction from Images (OCR)
+
+### Overview
+
+An **Optical Character Recognition (OCR)** system using **Tesseract OCR** that extracts and reads text from images. Perfect for digitizing documents, reading signs, extracting data from screenshots, and more.
+
+### Features
+
+- **Text Extraction**: Extract all readable text from images
+- **Confidence Scores**: Get confidence ratings for each detected word
+- **Multiple Formats**: Works with JPG, PNG, and other common image formats
+- **Detailed Analysis**: Shows word count and average confidence
+- **Easy Integration**: Simple API for use in other projects
+
+### Prerequisites
+
+- Python 3.10 or higher
+- **Tesseract OCR** installed on your system
+
+### Installation
+
+**1. Install Python dependencies:**
+```bash
+pip install pytesseract pillow
+```
+
+**2. Install Tesseract OCR:**
+
+- **Windows**: Download and install from [Tesseract at UB Mannheim](https://github.com/UB-Mannheim/tesseract/wiki)
+- **Linux**: `sudo apt-get install tesseract-ocr`
+- **macOS**: `brew install tesseract`
+
+### Usage
+
+Run the text extraction system:
+
+```bash
+python text_extraction.py
+```
+
+Choose your option:
+- **Option 1**: Extract text from your own image
+- **Option 2**: Download and extract from sample image
+
+### Example Output
+
+```
+Processing: receipt.jpg
+
+============================================================
+  TEXT EXTRACTED FROM: receipt.jpg
+============================================================
+GROCERY STORE
+Date: 2024-08-13
+Total: $45.99
+Thank you for your purchase!
+============================================================
+
+Detailed Analysis:
+Average Confidence: 87.3%
+Total Words Found: 12
+```
+
+### Use Cases
+
+- **Document Digitization**: Convert printed documents to digital text
+- **Receipt Scanning**: Extract data from receipts and invoices
+- **Sign Reading**: Read text from photos of signs and billboards
+- **Screenshot Text**: Extract text from screenshots
+- **Form Processing**: Digitize filled forms and applications
+- **License Plate Recognition**: Read vehicle license plates
+- **Book Scanning**: Digitize pages from books and magazines
+
+---
+
 ## 📁 Project Structure
 
 ```
@@ -125,6 +200,7 @@ Image or Text Recognition/
 ├── recommender.py          # Tech Stack Recommender engine
 ├── raw_skills.csv          # Job roles and required skills dataset
 ├── image_recognition.py    # Image Recognition system
+├── text_extraction.py      # Text Extraction (OCR) system
 ├── sample_cat.jpg          # Sample image (downloaded)
 ├── sample_dog.jpg          # Sample image (downloaded)
 └── README.md               # This file
@@ -147,6 +223,12 @@ This project demonstrates:
 - Image preprocessing and normalization
 - Making predictions with CNNs
 - Working with TensorFlow/Keras
+
+**Optical Character Recognition (OCR):**
+- Text extraction from images using Tesseract
+- Image-to-text conversion
+- Confidence scoring and validation
+- Document digitization techniques
 
 ---
 
@@ -200,6 +282,14 @@ results = recognizer.recognize_image(image_path, top_n=10)
 - **Categories**: 1000 ImageNet classes
 - **Libraries**: TensorFlow, Keras, Pillow, NumPy
 - **Architecture**: Convolutional Neural Network (CNN)
+
+### Text Extraction (OCR)
+
+- **Engine**: Tesseract OCR
+- **Languages**: English (default), supports 100+ languages
+- **Libraries**: pytesseract, Pillow
+- **Output**: Plain text with confidence scores
+- **Accuracy**: Depends on image quality and text clarity
 
 ---
 
